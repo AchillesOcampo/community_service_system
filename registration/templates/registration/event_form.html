@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} | Community Service Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f4f7fb; color: #1e293b; }
+        .navbar-portal { background: linear-gradient(135deg, #0f294a 0%, #1e40af 100%); }
+        .card-elevated { border: none; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 41, 74, 0.06); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(15, 41, 74, 0.12); }
+        .badge-soft-primary { background-color: #e0e7ff; color: #1d4ed8; font-weight: 600; }
+        .badge-soft-warning { background-color: #fef3c7; color: #b45309; font-weight: 600; }
+        .badge-soft-success { background-color: #d1fae5; color: #047857; font-weight: 600; }
+        .badge-soft-danger { background-color: #fee2e2; color: #b91c1c; font-weight: 600; }
+        .form-label { font-weight: 600; }
+        .event-form-card label[for="id_title"],
+        .event-form-card label[for="id_description"],
+        .event-form-card label[for="id_requirements"],
+        .event-form-card label[for="id_priorities"],
+        .event-form-card label[for="id_location"],
+        .event-form-card label[for="id_event_date"],
+        .event-form-card label[for="id_registration_deadline"],
+        .event-form-card label[for="id_decision_deadline"],
+        .event-form-card label[for="id_max_slots"] { font-weight: 700; }
+        .event-form-card { max-width: 760px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-dark navbar-portal py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'admin_dashboard' %}"><i class="bi bi-people-fill me-2"></i>Community Service Portal</a>
+        <a class="btn btn-outline-light rounded-pill" href="{% url 'event_list' %}"><i class="bi bi-arrow-left me-1"></i>Manage Events</a>
+    </div>
+</nav>
+<main class="container py-4 py-lg-5">
+    <section class="card card-elevated event-form-card mx-auto">
+        <div class="card-body p-4 p-md-5">
+            <div class="mb-4">
+                <p class="text-primary text-uppercase fw-bold small mb-1"><i class="bi bi-calendar2-plus me-1"></i>Event management</p>
+                <h1 class="h2 fw-bold mb-1">{{ page_title }}</h1>
+                <p class="text-secondary mb-0">Provide clear event details so students know how to participate.</p>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                {% endif %}
+                {{ form.as_p }}
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button class="btn btn-primary rounded-pill px-4" type="submit"><i class="bi bi-check-circle me-1"></i>Save Event</button>
+                    <a class="btn btn-outline-secondary rounded-pill px-4" href="{% url 'event_list' %}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>
